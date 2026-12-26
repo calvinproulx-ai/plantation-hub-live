@@ -808,7 +808,7 @@ requestAnimationFrame(frame);
 poll();
 /* the weather: read straight from Open-Meteo every ten minutes */
 async function readWeather(){ try { const j = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=30.24&longitude=-81.38&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,precipitation&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=GMT&timeformat=unixtime")).json(), c = j.current; if (c && isFinite(c.temperature_2m)) setWeather({temp:c.temperature_2m,code:c.weather_code,cloud:c.cloud_cover,wind:c.wind_speed_10m},c.time*1000); } catch (e) {} }
-readWeather(); setInterval(readWeather,600000);
+readWeather(); setInterval(readWeather,600000); setInterval(()=>{ if (!wxReal) readWeather(); },30000);
 })();
 </script>
 </body>
