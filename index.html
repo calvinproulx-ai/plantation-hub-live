@@ -239,6 +239,25 @@ h1{justify-content:center;font-family:var(--display);font-style:italic;font-weig
 #lookNote{position:fixed;left:50%;top:1rem;z-index:4;transform:translate(-50%,-300%);transition:transform .5s;padding:.5rem 1.3rem;border-radius:99px;border:1.5px solid #c39a55;background:rgba(17,38,27,.95);color:#f7ead2;font-family:var(--display);font-style:italic;font-size:1.25rem;white-space:nowrap} #lookNote.on{transform:translate(-50%,0)}
 .card,.log{transition:filter 3s,box-shadow .6s} [data-look=night] .card:not(.hot),[data-look=night] .log{filter:brightness(.88) saturate(.92)}
 .card.hot,.col.right .card.hot{box-shadow:0 .8rem 1.8rem -.7rem rgba(5,16,10,.75),0 0 2.4rem .1rem rgba(255,212,136,.85)}
+/* the Ask window */
+#askBtn{position:absolute;left:50%;bottom:calc(100% + .55rem);transform:translateX(-50%);z-index:3;display:inline-flex;align-items:center;gap:.55rem;white-space:nowrap;padding:.38rem 1.25rem .42rem;border-radius:99px;border:1.5px solid #c39a55;background:rgba(17,38,27,.94);color:#f7ead2;font-family:var(--display);font-style:italic;font-size:1.25rem;line-height:1.2;cursor:pointer;box-shadow:0 .5rem 1.3rem -.5rem rgba(5,16,10,.8);transition:background .3s,border-color .3s,opacity .3s}
+#askBtn svg{width:1.15rem;height:1.15rem;fill:none;stroke:#e6c284;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#askBtn:hover,#askBtn:focus-visible{background:#24492f;border-color:#f0d59c;outline:none} #askBtn.off{opacity:0;pointer-events:none}
+.askwrap{position:relative;width:min(100%,41rem)} .askwrap .banner{width:100%}
+#ask{position:absolute;left:0;right:0;bottom:0;z-index:5;color:#14241a;border:1.5px solid transparent;border-radius:1.2rem;padding:1rem 1.5rem 1.1rem;background:linear-gradient(135deg,#fbf2e0,#f1e2c6 55%,#e8d5b3) padding-box,linear-gradient(140deg,#fff0c9,#a9793a 30%,#ecd09a 55%,#8f6429 80%,#f3dca8) border-box;box-shadow:0 1.6rem 3.6rem -1rem rgba(5,16,10,.9);cursor:default;opacity:0;visibility:hidden;transform:translateY(2.2rem) scale(.97);transform-origin:50% 100%;transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1.1),visibility 0s .45s}
+#ask.on{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .45s cubic-bezier(.2,.9,.25,1.1)}
+#ask header{display:flex;align-items:baseline;justify-content:space-between;gap:1rem;padding-bottom:.45rem;border-bottom:1px solid rgba(169,121,58,.7)} #ask h2{margin:0;font-family:var(--display);font-weight:500;font-size:1.12rem;letter-spacing:.16em;text-transform:uppercase;color:#16291d}
+#askX{border:0;background:none;font-family:var(--body);font-weight:600;font-size:.95rem;color:#3c4630;cursor:pointer;padding:.35rem .5rem;margin:-.35rem -.5rem} #askX:hover,#askX:focus-visible{color:#14241a;text-decoration:underline;outline:none}
+#askQ{font-family:var(--display);font-style:italic;font-size:1.35rem;line-height:1.2;color:#6b4a1c;margin:.7rem 0 .2rem;min-height:1.62rem}
+#askA{font-family:var(--display);font-weight:500;font-size:1.55rem;line-height:1.28;color:#101d15;min-height:5.95rem;font-variant-numeric:lining-nums;margin:0;text-wrap:pretty}
+#askA.typing::after{content:"";display:inline-block;width:.09em;height:.95em;margin-left:.08em;vertical-align:-.1em;background:#a9793a;animation:beat 1s steps(2) infinite}
+#askC{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.8rem} #askC button,#askF button{font-family:var(--body);font-weight:600;font-size:.98rem;line-height:1.2;padding:.5rem 1rem;border-radius:99px;border:1.5px solid #8f6f3c;background:rgba(255,250,238,.65);color:#1b3a28;cursor:pointer;transition:background .2s,color .2s}
+#askC button:hover,#askC button:focus-visible,#askF button:hover,#askF button:focus-visible{background:#1c3b29;border-color:#1c3b29;color:#fbf0db;outline:none} #askC button.pick{background:#1c3b29;border-color:#1c3b29;color:#fbf0db}
+#askF{display:flex;gap:.5rem;margin-top:.65rem} #askF input{flex:1;min-width:0;font-family:var(--body);font-size:1.05rem;padding:.5rem 1rem;border-radius:99px;border:1.5px solid #b08c52;background:#fffaf0;color:#101d15} #askF input::placeholder{color:#6d6850} #askF input:focus{outline:2px solid #1c3b29;outline-offset:1px}
+#ask.auto #askF,#ask.auto #askX{display:none}
+.card.asked{box-shadow:0 .8rem 1.8rem -.7rem rgba(5,16,10,.75),0 0 2.4rem .2rem rgba(255,212,136,.9)!important;transition:box-shadow .5s}
+@media (max-width:900px),(orientation:portrait){ #askA{font-size:1.45rem;min-height:7.4rem} #ask{position:fixed;left:.7rem;right:.7rem;bottom:.7rem;max-height:calc(100svh - 1.4rem);overflow:auto;padding:.9rem 1.1rem 1rem} #askC button{font-size:1.02rem;padding:.6rem 1rem} #askF input{font-size:16px} #askBtn{font-size:1.3rem;padding:.5rem 1.4rem} }
+@media (prefers-reduced-motion:reduce){#ask,#ask.on{transition:none}}
 </style>
 <footer class="foot">
   <div class="stats">
@@ -611,9 +630,9 @@ const rgb = c => "rgb("+c.map(v=>Math.round(v)).join(",")+")", hex = h => [1,3,5
 const WG = {dawn:[126,140,124],morning:[146,162,146],midday:[144,162,146],golden:[150,140,108],night:[20,36,29]};
 function weathered(L,key){ const o = wx.oc, dk = wx.storm?0.62:1-0.22*wx.rain*o; if (!wx.on) return L; const g = WG[key], sky = L.sky.map((s,i)=>{ const t = s[0], c = hex(s[1]), tgt = g.map(v=>v*(0.62+0.5*t)); return [t,rgb(mixc(c,tgt,0.82*o).map(v=>v*(1-(1-dk)*(1-0.35*t))))]; });
   const cv2 = wx.cov, th = cv2<0.12?0.66:L.th+0.075-0.30*Math.pow(cv2,1.35); return Object.assign({},L,{sky,th,ca:Math.min(1,L.ca*(0.9+0.2*cv2)),ga:L.ga*(1-0.86*o),lit:mixc(L.lit,g.map(v=>v*1.32),0.7*o).map(v=>v*dk),shd:mixc(L.shd,g.map(v=>v*0.72),0.6*o).map(v=>v*dk),mist:Math.max(L.mist*(1-0.6*Math.min(1,wx.wind/20)),wx.fog),stars:L.stars&&o<0.7?1:(L.stars?0.0001:0),face:o>0.5&&!L.face?"rgba(60,74,58,.12)":L.face}); }
-function setWeather(d,ts){ wxReal = Object.assign(toWx(d),{ts}); wxAt = Date.now(); if (Date.now()>wxPrev) useWx(wxReal); }
+function setWeather(d,ts){ wxReal = Object.assign(toWx(d),{ts,by:d.by}); wxAt = Date.now(); if (Date.now()>wxPrev) useWx(wxReal); }
 function useWx(n){ const a = JSON.stringify([wx.name,Math.round(wx.cov*8),wx.rain,wx.fog,wx.on]), b = JSON.stringify([n.name,Math.round(n.cov*8),n.rain,n.fog,n.on]); wx = n; if (a!==b) wantBg = true; wxText(); }
-function wxText(){ const e = $("wx"), w = wxReal; if (!w) { e.textContent = ""; return; } e.textContent = Math.round(w.temp)+"\u00b0 \u00b7 "+w.name; e.title = "Ponte Vedra Beach, read "+fT.format(w.ts)+". Weather data by Open-Meteo.com"; }
+function wxText(){ const e = $("wx"), w = wxReal; if (!w) { e.textContent = ""; return; } e.textContent = Math.round(w.temp)+"\u00b0 \u00b7 "+w.name; e.title = "Ponte Vedra Beach, read "+fT.format(w.ts)+". Weather data by "+(w.by||"Open-Meteo.com"); }
 setInterval(() => { const now = Date.now(); if (wxPrev && now>wxPrev) { wxPrev = 0; useWx(wxReal||FAIR); } if (wxReal && now-wxReal.ts>3*3600000) { wxReal = null; if (!wxPrev) useWx(FAIR); } },1000);
 const TRY = [[72,0,4,4],[70,2,45,8],[66,3,100,9],[61,45,100,2],[68,63,100,12],[74,95,100,24]]; let tryN = 0;
 function note(txt){ const e = $("lookNote"); e.textContent = txt; e.classList.add("on"); clearTimeout(noteT); noteT = setTimeout(()=>e.classList.remove("on"),3500); }
@@ -809,6 +828,72 @@ poll();
 /* the weather: read straight from Open-Meteo every ten minutes */
 async function readWeather(){ try { const j = await (await fetch("https://api.open-meteo.com/v1/forecast?latitude=30.24&longitude=-81.38&current=temperature_2m,weather_code,cloud_cover,wind_speed_10m,wind_gusts_10m,precipitation&temperature_unit=fahrenheit&wind_speed_unit=mph&precipitation_unit=inch&timezone=GMT&timeformat=unixtime")).json(), c = j.current; if (c && isFinite(c.temperature_2m)) setWeather({temp:c.temperature_2m,code:c.weather_code,cloud:c.cloud_cover,wind:c.wind_speed_10m},c.time*1000); } catch (e) {} }
 readWeather(); setInterval(readWeather,600000); setInterval(()=>{ if (!wxReal) readWeather(); },30000);
+/* ============ the Ask window ============
+   Ready-made questions, answered here from the same status feed the screen shows. No AI service is called and nothing typed leaves this page.
+   Keys: A opens, 1 to 9 pick, arrows and Enter work with a TV remote, Escape closes. Left alone, a wide screen asks itself one now and then. */
+const ASK = (() => {
+  const LANE = {bank:["Bank & cash","Each morning it compares bank activity with the club's books and prepares the daily finance summary."],
+    ap:["Payables","It reads vendor invoices as they arrive, files them, and gets them ready for people to review."],
+    bill:["Card spend","It sorts company card charges into the right accounts."],
+    club:["Club operations","It builds the morning sales and labor report and helps fill in the Beach House notes."],
+    week:["Weekly routines","It prepares the regular weekly work, such as the cash forecast and the payables agenda."],
+    asst:["Assistant","It puts together a morning brief and checks in through the day."]};
+  const list = a => a.length<2 ? a.join("") : a.slice(0,-1).join(", ")+" and "+a[a.length-1], n = (k,w) => k+" "+w+(k===1?"":"s"), NUM = ["No","One","Two","Three","Four","Five","Six","Seven","Eight","Nine","Ten"], N = (k,w) => (NUM[k]||k)+" "+w+(k===1?"":"s");
+  const old = now => !feedUpdated || now-feedUpdated>3*3600000, asOf = now => "The last update to reach this screen was "+whenLabel(feedUpdated,now)+".";
+  const uniq = R => [...new Set(R.map(h=>h.label))], some = L => L.length>5 ? L.slice(0,4).concat((L.length-4)+" more") : L;
+  const inWords = ms => { const m = Math.max(1,Math.round(ms/60000)); if (m<60) return "in "+n(m,"minute"); const h = Math.round(m/60); return h<36 ? "in about "+n(h,"hour") : "in "+n(Math.round(h/24),"day"); };
+  const at = (ms,now) => dayStart(ms)===dayStart(now) ? "at "+fT.format(ms) : "on "+fW.format(ms)+" at "+fT.format(ms);
+  const none = "I'm still waiting for the status feed. Try again in a moment.";
+  const Q = {
+    today:{q:"What ran today?", f:now => { const R = todays(now).filter(h=>h.st!=="run"); if (R.length) return [N(R.length,"run")+" so far today: "+list(some(uniq(R)))+"."+(old(now)?" "+asOf(now):""),R[R.length-1].region];
+      const last = hist[hist.length-1]; if (!last) return [none]; const D = hist.filter(h=>dayStart(h.fired)===dayStart(last.fired) && h.st!=="run"); return [(old(now)?"I can't see today yet. "+asOf(now):"Nothing has run yet today.")+" That day had "+n(D.length,"run")+": "+list(some(uniq(D)))+".",last.region]; }},
+    now:{q:"What's running right now?", f:now => { const R = tasks.filter(t=>t.enabled && runState(t)==="run"); if (R.length) return [list(R.map(t=>t.label))+(R.length>1?" are":" is")+" running now. "+R[0].label+" started at "+fT.format(R[0].fired)+".",R[0].region];
+      if (old(now)) return ["I can't tell at the moment. "+asOf(now)]; const l = hist[hist.length-1]; return ["Nothing at the moment."+(l?" The last to finish was "+l.label+", "+whenLabel(l.finished||l.fired,now)+".":""),l&&l.region]; }},
+    next:{q:"What's next?", f:now => { const L = tasks.filter(t=>t.enabled && t.next && t.next>now).sort((a,b)=>a.next-b.next).slice(0,3); if (!L.length) return ["Nothing is scheduled that I can see."]; const s = L[0].label+" "+at(L[0].next,now)+", "+inWords(L[0].next-now)+"."+(L[1]?" After that: "+list(L.slice(1).map(t=>t.label+" "+at(t.next,now)))+".":""); return [(old(now)?"Going by the schedule as of "+whenLabel(feedUpdated,now)+": ":"")+s,L[0].region]; }},
+    fail:{q:"Did anything need attention?", f:now => { const R = hist.filter(h=>h.st==="fail" && h.fired>now-7*86400000), l = R[R.length-1]; const s = l ? N(R.length,"run")+" stopped early in the past seven days. The latest was "+l.label+", "+whenLabel(l.fired,now)+"." : "No. Every finished run in the past seven days that reached this screen completed clean."; return [hist.some(h=>h.fired>now-7*86400000)?s+(old(now)?" "+asOf(now):""):"I have no runs from the past seven days to go by.",l&&l.region]; }},
+    week:{q:"How busy was the past week?", f:now => { const R = hist.filter(h=>h.fired>now-7*86400000 && h.st!=="run"); if (!R.length) return ["I have no runs from the past seven days to go by."]; const c = {}; R.forEach(h=>c[h.region]=(c[h.region]||0)+1); const top = Object.keys(c).sort((a,b)=>c[b]-c[a])[0], min = Math.round(R.reduce((s,h)=>s+(h.finished?h.finished-h.fired:0),0)/60000); return ["This screen has "+n(R.length,"run")+" on record for the past seven days, about "+(min<120?n(min,"minute"):n(Math.round(min/60),"hour"))+" of work. "+LANE[top][0]+" was the busiest area, with "+c[top]+"."+(old(now)?" "+asOf(now):""),top]; }},
+    wx:{q:"How's the weather?", f:() => wxReal ? ["It's "+Math.round(wxReal.temp)+"° and "+wxReal.name.toLowerCase()+" at Ponte Vedra Beach, with "+(wxReal.wind<3?"hardly any wind":"wind around "+Math.round(wxReal.wind)+" mph")+". The sky and water on this screen follow the real conditions."] : ["I don't have a current weather reading, so the sky here is simply fair."]},
+    what:{q:"What am I looking at?", f:() => ["This is the club's AI at work. Each card is an area, with the tasks scheduled for it. An area's part of the ring turns gold while it is working, and fireworks go up when a task finishes."]},
+    areas:{q:"What does each area do?", f:() => ["Pick an area and I'll tell you what it does, when it last ran and when it runs next."], more:Object.keys(LANE).map(k=>"lane:"+k)}};
+  for (const k in LANE) Q["lane:"+k] = {q:LANE[k][0], ask:"What does "+LANE[k][0]+" do?", f:now => lane(k,now), more:Object.keys(LANE).filter(x=>x!==k).map(x=>"lane:"+x).concat("home")};
+  const HOME = ["today","next","fail","now","week","areas","wx","what"];
+  function lane(k,now){ const T = tasks.filter(t=>t.region===k), on = T.filter(t=>t.enabled), l = hist.filter(h=>h.region===k && h.st!=="run").pop(), x = on.filter(t=>t.next && t.next>now).sort((a,b)=>a.next-b.next)[0];
+    return [LANE[k][1]+(l?" Last run: "+l.label+", "+whenLabel(l.fired,now)+".":"")+(x?" Next: "+x.label+", "+whenLabel(x.next,now)+".":T.length && !on.length?" Its schedule is paused.":""),k]; }
+  function task(t,now){ const s = runState(t), a = t.fired ? (s==="run"?" is running now. It started at "+fT.format(t.fired)+".":" last ran "+at(t.fired,now)+(s==="fail"?" and stopped early":t.finished?" and finished in "+dur(t.finished-t.fired):"")+".") : " has no run on record yet."; return [t.label+a+(!t.enabled?" Its schedule is paused.":t.next?" It runs next "+at(t.next,now)+".":"")+(old(now)?" "+asOf(now):""),t.region]; }
+  /* a typed question is matched by its words */
+  function match(text){ const s = " "+text.toLowerCase().replace(/[^a-z0-9/ ]/g," ").replace(/\s+/g," ")+" ", has = re => re.test(s); let best = null, bs = 0;
+    for (const t of tasks) { const w = t.label.toLowerCase().split(/[^a-z0-9/]+/).filter(x=>x.length>3 && !/^(run|check|daily|weekly|morning)$/.test(x)), hit = w.filter(x=>s.includes(" "+x)||(x.length>5 && s.includes(" "+x.slice(0,-2)))).length, v = w.length?hit/w.length:0; if (v>bs) { bs = v; best = t; } }
+    if (best && bs>=0.5) return now => task(best,now);
+    const id = has(/weather|rain|wind|temperature|sunny|cold|hot /)?"wx":has(/fail|wrong|error|problem|attention|broke|issue|stopp/)?"fail":has(/right now|running|working on/)?"now":has(/next|coming|upcoming|later|schedule|tomorrow/)?"next":has(/week|busy|busiest|how many/)?"week":has(/today|this morning|ran |done|finish|complete/)?"today":has(/bank|cash|deposit/)?"lane:bank":has(/invoice|payable|vendor|bill/)?"lane:ap":has(/card/)?"lane:bill":has(/club|sales|labor|flash|beach/)?"lane:club":has(/brief|assistant/)?"lane:asst":has(/what is this|looking at|screen|who are you|what are you/)?"what":has(/area|lane/)?"areas":null;
+    return id; }
+  const mid = $("mid"), wrap = el("div","askwrap"), btn = el("button","","Ask a question"), box = el("section"), qe = el("div"), ae = el("p"), cs = el("div"), form = el("form"), inp = el("input"), x = el("button","","Close"), h = el("header"), ttl = el("h2","","Ask the club's AI desk");
+  btn.id = "askBtn"; btn.type = "button"; btn.title = "Key A"; btn.insertAdjacentHTML("afterbegin",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v11H11l-4.5 3.7v-3.7H4z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>');
+  box.id = "ask"; box.setAttribute("role","dialog"); box.setAttribute("aria-label","Ask a question"); qe.id = "askQ"; ae.id = "askA"; cs.id = "askC"; form.id = "askF"; x.id = "askX"; x.type = "button"; inp.type = "text"; inp.maxLength = 120; inp.autocomplete = "off"; inp.placeholder = "Or type a question"; inp.setAttribute("aria-label","Type a question"); const go = el("button","","Ask"); go.type = "submit";
+  h.append(ttl,x); form.append(inp,go); box.append(h,qe,ae,cs,form); mid.insertBefore(wrap,$("banner")); wrap.append($("banner"),btn,box); wrap.addEventListener("click",e=>{ const p = e.composedPath(); if (p.includes(box)||p.includes(btn)) e.stopPropagation(); });
+  let on = false, auto = false, idle = 0, typ = 0, lastUse = Date.now(), cards = 0, turn = 0; const later = [];
+  const touch = () => { lastUse = Date.now(); clearTimeout(idle); if (on && !auto) idle = setTimeout(close,60000); };
+  function type(node,text,ms,done){ clearInterval(typ); if (reduce || !ms) { node.textContent = text; node.classList.remove("typing"); if (done) done(); return; } let i = 0; node.textContent = ""; node.classList.add("typing"); const t0 = performance.now(); typ = setInterval(()=>{ i = Math.min(text.length,Math.floor((performance.now()-t0)/ms)+1); node.textContent = text.slice(0,i); if (i>=text.length) { clearInterval(typ); node.classList.remove("typing"); if (done) done(); } },30); }
+  function glowLane(k){ clearTimeout(cards); document.querySelectorAll(".card.asked").forEach(c=>c.classList.remove("asked")); if (RIDX[k]===undefined) return; const r = RIDX[k]; $("card-"+k).classList.add("asked"); spike[r] = 1; agentTarget = r; agentUrgent = Date.now()+7000; waves.push({r,t0:performance.now()/1000+0.4,amp:.9}); cards = setTimeout(()=>$("card-"+k).classList.remove("asked"),9000); }
+  function chips(ids){ cs.replaceChildren(...ids.map(id=>{ const b = el("button","",id==="home"?"More questions":Q[id].q); b.type = "button"; b.dataset.id = id; b.addEventListener("click",()=>{ touch(); if (id==="home") home(); else answer(id); }); return b; })); }
+  function home(){ qe.textContent = ""; type(ae,"What would you like to know?",0); chips(HOME); }
+  function say(q,res,more,done){ qe.textContent = q; type(ae,res[0],22,done); glowLane(res[1]); if (more) chips(more); }
+  function answer(id,done){ const e = Q[id], now = Date.now(); say(e.ask||e.q, !tasks.length && id!=="wx" && id!=="what" ? [none] : e.f(now), e.more ? e.more.concat(id==="areas"?["home"]:[]) : HOME.filter(k=>k!==id), done); }
+  function open(){ later.splice(0).forEach(clearTimeout); auto = false; box.classList.remove("auto"); on = true; box.classList.add("on"); btn.classList.add("off"); home(); touch(); }
+  function close(){ later.splice(0).forEach(clearTimeout); clearInterval(typ); clearTimeout(idle); on = auto = false; box.classList.remove("on"); btn.classList.remove("off"); lastUse = Date.now(); if (box.contains(document.activeElement)) document.activeElement.blur(); }
+  /* on its own: the window opens, a question is picked, the answer types out, and it folds away */
+  function self(){ if (on || document.hidden) return; const now = Date.now(), ids = old(now) ? ["what","wx","lane:bank","lane:ap","lane:club","week"] : ["today","next","wx","lane:ap","fail","what","lane:bank","week","lane:club"], id = ids[turn++%ids.length]; if (!tasks.length || (id==="wx" && !wxReal)) return;
+    on = auto = true; box.classList.add("on","auto"); btn.classList.add("off"); home(); if (!HOME.includes(id)) chips(["areas",id].concat(HOME.filter(k=>k!=="areas")).slice(0,7));
+    later.push(setTimeout(()=>{ const b = cs.querySelector('[data-id="'+id+'"]'); if (b) b.classList.add("pick"); },1800), setTimeout(()=>{ answer(id,()=>later.push(setTimeout(()=>{ if (auto) close(); },9000))); cs.replaceChildren(); },2900)); }
+  btn.addEventListener("click",e=>{ e.stopPropagation(); open(); }); x.addEventListener("click",close); box.addEventListener("pointerdown",()=>{ if (auto) open(); else touch(); }); inp.addEventListener("input",touch);
+  form.addEventListener("submit",e=>{ e.preventDefault(); const t = inp.value.trim(); if (!t) return; inp.value = ""; touch(); const m = tasks.length ? match(t) : null; if (typeof m==="function") say(t,m(Date.now()),HOME); else if (m) { answer(m); qe.textContent = t; } else say(t,[tasks.length?"I can only answer from what's on this screen: the tasks, their schedule and the weather. Try one of these.":none],HOME); });
+  document.addEventListener("click",e=>{ if (on && !auto && !e.composedPath().includes(wrap)) close(); });
+  document.addEventListener("keydown",e=>{ if (e.ctrlKey||e.metaKey||e.altKey) return; const inBox = e.target===inp;
+    if (e.key==="Escape" && on) { close(); return; } if (inBox) { e.stopImmediatePropagation(); return; }
+    if ((e.key==="a"||e.key==="A") && (!on||auto)) { open(); e.preventDefault(); } else if (!on && e.key==="Enter" && document.activeElement===document.body) { open(); e.preventDefault(); }
+    else if (on && !auto) { const B = [...cs.querySelectorAll("button")]; if (/^[1-9]$/.test(e.key) && B[e.key-1]) { B[e.key-1].click(); e.preventDefault(); } else if (/^Arrow/.test(e.key) && B.length) { const i = B.indexOf(document.activeElement), d = e.key==="ArrowRight"||e.key==="ArrowDown"?1:-1; B[i<0?0:(i+d+B.length)%B.length].focus(); touch(); e.preventDefault(); } } },true);
+  setInterval(()=>{ if (!on && wide && Date.now()-lastUse>240000 && !tasks.some(t=>t.enabled && runState(t)==="run") && !(liveEvent && Date.now()-liveEvent.at<30000)) { lastUse = Date.now(); self(); } },5000);
+  return {open,close,self:i=>{ if (i!==undefined) turn = i; self(); },answer,ask:t=>{ inp.value = t; form.requestSubmit(); }};
+})();
 })();
 </script>
 </body>
